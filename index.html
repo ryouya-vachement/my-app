@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>3D Fighter Shooter</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="ui-layer">
+            <!-- タイトル画面 -->
+            <div id="title-screen" class="screen active">
+                <h1>NEON STRIKER</h1>
+                <p>WASDキーで移動 / 自動射撃</p>
+                <button id="start-btn">GAME START</button>
+            </div>
+
+            <!-- プレイ中HUD -->
+            <div id="hud-screen" class="screen">
+                <div class="hud-top">
+                    <div class="score-box">STAGE: <span id="stage-display">1</span></div>
+                    <div class="score-box">SCORE: <span id="score-display">0</span></div>
+                </div>
+                <div class="hud-bottom">
+                    <div class="hp-bar-container">
+                        <div id="hp-bar"></div>
+                    </div>
+                </div>
+                <div id="boss-warning" class="hidden">WARNING: BOSS APPROACHING</div>
+                <div id="boss-hp-container" class="hidden">
+                    <div id="boss-hp-bar"></div>
+                </div>
+            </div>
+
+            <!-- ステージクリア画面 -->
+            <div id="clear-screen" class="screen">
+                <h2>STAGE CLEAR</h2>
+                <p>NEXT STAGE PREPARING...</p>
+            </div>
+
+            <!-- ゲームオーバー画面 -->
+            <div id="gameover-screen" class="screen">
+                <h2>GAME OVER</h2>
+                <p>STAGE: <span id="final-stage">1</span></p>
+                <p>SCORE: <span id="final-score">0</span></p>
+                <button id="restart-btn">RESTART</button>
+            </div>
+            
+            <!-- 全クリア画面 -->
+            <div id="allclear-screen" class="screen">
+                <h2>MISSION COMPLETE</h2>
+                <p>CONGRATULATIONS! YOU CLEARED ALL 100 STAGES!</p>
+                <p>SCORE: <span id="perfect-score">0</span></p>
+                <button id="home-btn">TITLE</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
